@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<title>米卦練習</title>
+<meta name="description" content="米卦練習：背八卦與卦數、認六十四卦、抓米起卦、查卦辭爻辭。">
+<meta property="og:title" content="米卦練習">
+<meta property="og:description" content="背八卦與卦數、認六十四卦、抓米起卦、查卦辭爻辭。">
+<meta property="og:type" content="website"><meta name="theme-color" content="#a8161f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c0d);--ink:light-dark(#2a1213,#f7ebe4);--soft:light-dark(#6b4d4c,#cbb0a8);--line:light-dark(#e6d5d2,#4a2a2a);--panel:light-dark(#fbf1ef,#291415);--red:#a8161f;--deep:#860f18;--rice:#fffaf0;--husk:#ffcf5c;--link:light-dark(#a8161f,#ff9c8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.kai{font-family:"LXGW WenKai TC","Noto Serif TC","BiauKai",serif;font-weight:700;line-height:1.15;margin:0}
+h2{font-size:32px}h3{font-size:22px}p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--husk);outline-offset:2px}
+.w{max-width:1140px;margin:auto;padding-inline:max(4vw,16px)}
+.red{background:var(--red);color:var(--rice)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid #ffffff66;background:none;border-radius:22px;padding:6px 15px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--rice);color:var(--deep);border-color:var(--rice);font-weight:700}
+.sec{padding-block:clamp(28px,4vw,52px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-block:14px}
+h1{font-size:32px}nav{display:flex;gap:2px;margin-inline:-10px}
+nav a{color:var(--rice);text-decoration:none;padding:10px;font-size:17px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current]{border-color:var(--husk);font-weight:700}
+</style>
+<header class="red"><div class="w"><h1>米卦練習</h1>
+<nav aria-label="主選單"><a href="#bagua">八卦</a><a href="#gua64">六十四卦</a><a href="#rice">抓米起卦</a><a href="#lookup">查卦</a></nav></div></header>
+<main>
+
+<style>
+.quiz .w{padding-block:6px 40px}
+.quiz .chips{margin-bottom:10px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);margin-top:16px}
+.stage{background:var(--deep);border-radius:14px;min-height:min(46vh,400px);display:grid;place-items:center;align-content:center;gap:10px;padding:20px;text-align:center}
+.stage svg{width:min(100%,270px);height:auto;max-height:300px}
+.stage .kai{font-size:clamp(44px,8vw,84px)}.stage .kai.long{font-size:clamp(26px,3.6vw,36px);line-height:1.4}
+.stage small{font-size:16px}
+.ask{font-size:22px;font-weight:700;line-height:1.4;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{background:var(--rice);color:#2a1213;border:0;border-radius:10px;min-height:68px;padding:10px;font-size:22px;font-weight:700;display:grid;place-items:center}
+.opts svg{width:64px;height:60px}
+.opts button.ok{background:var(--husk)}.opts button.no{background:var(--deep);color:var(--rice);outline:2px solid var(--rice);outline-offset:-2px;text-decoration:line-through}
+.opts button:disabled{cursor:default}.opts button:disabled:not(.ok,.no){opacity:.5}
+.fb{margin-top:14px;min-height:112px}.fb b{font-size:19px}.good b{color:#a9f2c2}.miss b{color:#ffbda3}.fb p{margin-block:2px 10px}
+.next{background:var(--husk);color:#2a1213;border:0;border-radius:10px;padding:10px 26px;font-weight:700}
+.build{display:grid;gap:8px;max-width:300px;margin-bottom:12px}
+.build button{display:flex;gap:14px;align-items:center;background:none;border:0;padding:4px 0}
+.build i{flex:1;height:18px;background:linear-gradient(90deg,var(--rice) 42%,transparent 42% 58%,var(--rice) 58%)}
+.build .y i{background:var(--rice)}
+.build .bad i{outline:3px solid var(--husk);outline-offset:3px}
+.build span{font-size:15px;width:2em}
+.prog{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:18px;font-size:15px}
+.bar{flex:1 1 160px;height:8px;background:var(--deep);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--husk)}
+.prog button{background:none;border:0;text-decoration:underline;padding:0 4px;font-size:15px}
+@media(max-width:640px){.quiz .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:3px 16px}.quiz .chips button{flex:none}.play{grid-template-columns:minmax(0,1fr);margin-top:8px}.stage{min-height:210px;padding:14px}.stage svg{max-height:200px}.opts button{min-height:58px}}
+</style>
+<section class="red quiz" id="quiz"><div class="w">
+<div class="chips" id="scope" role="group" aria-label="練習範圍"></div>
+<div class="chips" id="types" role="group" aria-label="題型，可複選"></div>
+<div class="play"><div class="stage" id="stage"></div>
+<div><p class="ask" id="ask"></p><div id="answers"></div><div class="fb" id="fb" aria-live="polite"></div></div></div>
+<div class="prog"><span id="ptext"></span><span class="bar"><i id="pbar"></i></span><span id="today"></span><button id="reset">清除練習紀錄</button></div>
+</div></section>
+
+<style>
+.luo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#luo svg{width:100%;max-width:520px;height:auto;display:block;margin:auto}
+.lg{font-family:"LXGW WenKai TC","Noto Serif TC","BiauKai",serif;font-weight:700}
+#luo [role=button]{cursor:pointer}
+.luo .chips{margin-top:18px}.luo .chips button{border-color:var(--soft)}.luo .chips button[aria-pressed=true]{background:var(--red);color:var(--rice);border-color:var(--red)}
+.tips{margin:18px 0 0;padding:0;list-style:none}.tips li{padding:10px 0;border-top:1px solid var(--line)}.tips b{display:block;font-size:19px}.tips span{color:var(--soft)}
+@media(max-width:760px){.luo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="compass" style="padding-bottom:0"><div class="w luo"><div id="luo"></div><div><h2>八卦方位圖</h2><p class="lead">這是後天八卦，看方位用這張。傳統畫法南方在上，和一般地圖上下相反。</p>
+<div class="chips"><button id="north" aria-pressed="false">改成北方在上</button><button id="mask" aria-pressed="false">遮住卦，點方位翻開</button></div>
+<ul class="tips"><li><b>先記四正：震東、離南、兌西、坎北</b><span>離火在熱的南方，坎水在冷的北方。</span></li><li><b>再補四角：巽東南、坤西南、乾西北、艮東北</b><span>每一角都夾在兩個正方位中間。</span></li><li><b>從東方順時針繞一圈</b><span>震、巽、離、坤、兌、乾、坎、艮</span></li></ul></div></div></section>
+
+<style>
+.eight{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:20px}
+.eight article{border-top:2px solid var(--ink);padding-block:16px 26px}
+.eight .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.eight .kai{font-size:46px}.eight .num{font-size:30px;font-weight:700;color:var(--link)}
+.eight svg{width:64px;height:48px}.eight dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}
+.eight dt{color:var(--soft)}.eight dd{margin:0}
+@media(max-width:900px){.eight{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
+.lead{color:var(--soft);max-width:44em;margin-top:8px}
+</style>
+<section class="sec" id="table8"><div class="w"><h2>八卦對照</h2><p class="lead">起卦用的是先天卦數，一到八。米粒數除以 8，餘多少就是第幾卦，整除算 8。</p><div class="eight" id="eight"></div></div></section>
+
+<style>
+#rice .w{padding-block:10px 40px}
+.bowls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,36px);margin-top:18px}
+.bowl{text-align:center}.bowl svg{width:100%;max-width:270px;height:auto;display:block;margin:0 auto 8px}
+.bowl label{display:block;font-weight:700;font-size:17px}
+.bowl input{width:100%;max-width:130px;height:48px;border:0;border-radius:10px;background:var(--rice);color:#2a1213;text-align:center;font-size:22px;font-weight:700;margin-top:6px}
+.bowl input{appearance:textfield;-moz-appearance:textfield}.bowl input::-webkit-inner-spin-button{appearance:none;margin:0}.page{scroll-margin-top:300px}
+.bowl p{min-height:3.3em;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:14px}
+.acts label{display:flex;align-items:center;gap:8px;min-height:44px}.acts input{width:22px;height:22px;accent-color:var(--husk)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,52px)}
+.pair{display:flex;gap:28px}.pair div{flex:1;max-width:180px}.pair svg{width:100%;height:auto;margin-top:10px}.pair .mv{color:var(--link)}
+.big{font-family:"LXGW WenKai TC","BiauKai",serif;font-size:26px;line-height:1.5;margin-block:4px 10px}
+.res h3{margin-top:24px}.res h3:first-child{margin-top:0}
+.go{background:none;border:0;padding:0;color:var(--link);text-decoration:underline}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="rice" class="page"><div class="red"><div class="w"><h2>抓三次米</h2><p>第一次定下卦，第二次定上卦，第三次定動爻。輸入你數到的米粒數，或讓它隨機抓。</p>
+<div class="bowls" id="bowls"></div>
+<div class="acts"><button class="next" id="grab">隨機抓米</button><label><input type="checkbox" id="hide">先遮住答案，自己算</label><button class="next" id="show" hidden>看答案</button></div></div></div>
+<div class="sec"><div class="w res" id="result"></div></div></section>
+
+<style>
+.find{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.find input{height:48px;width:min(100%,320px);border:1px solid var(--soft);border-radius:10px;background:var(--bg);padding:0 14px}
+.look{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:22px;align-items:start}
+.grid{display:grid;grid-template-columns:56px repeat(8,minmax(0,1fr));gap:3px;text-align:center}
+.grid .hd8{display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;justify-content:center;gap:5px 4px;padding:6px 0;border-radius:6px;line-height:1}
+.grid .hd8 svg{flex:0 0 100%;height:12px;color:var(--soft)}.hd8 b{font-family:"LXGW WenKai TC","Noto Serif TC","BiauKai",serif;font-size:22px}.hd8 small{font-size:15px;color:var(--soft)}
+.grid .hd8.on{background:light-dark(#f3d9d6,#4d1c1f)}.grid .hd8.on :is(b,small,svg){color:var(--link)}
+.grid .cor{display:grid;align-content:center;font-size:13px;line-height:1.5;color:var(--soft);white-space:nowrap}
+.grid button{border:0;border-radius:6px;background:var(--panel);padding:7px 0;display:grid;justify-items:center;gap:4px;font-size:15px;line-height:1.1}
+.grid svg{width:26px;height:24px}.grid button[aria-pressed=true]{background:var(--red);color:var(--rice)}.grid .dim{opacity:.22}
+.cor i{font-style:normal}.det .hd{display:flex;gap:22px;align-items:center;margin-bottom:14px}.det .hd svg{width:96px;height:92px;flex:none}
+.det h2{font-size:36px}.det dl{margin:14px 0 0}.det dt{color:var(--soft);font-size:15px}.det dd{margin:0 0 10px;font-size:18px}
+.yao{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.yao li{display:grid;grid-template-columns:3em 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.yao b{color:var(--link)}
+@media(max-width:860px){.look{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:32px repeat(8,minmax(0,1fr));gap:2px}.grid button{font-size:13px}.grid .hd8{flex-direction:column;flex-wrap:nowrap;align-items:center}.grid .hd8 svg{flex:none;width:22px;height:10px}.hd8 b{font-size:20px}.hd8 small{font-size:14px}.grid .cor i{display:none}}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}footer .w{padding-block:20px}
+</style>
+<section id="lookup" class="page sec"><div class="w"><div class="find"><div><h2>六十四卦</h2><p class="lead">上排找上卦，左排找下卦，交會處就是那一卦。</p></div><input id="q" type="search" placeholder="搜尋卦名、卦辭或爻辭" aria-label="搜尋卦名、卦辭或爻辭"></div>
+<div class="look"><div><div class="grid" id="grid"></div><p id="hits" class="lead" aria-live="polite"></p></div><div class="det" id="det"></div></div></div></section>
+</main>
+<footer><div class="w">卦辭、爻辭、大象為《周易》通行本原文；關鍵詞與白話提要是幫助記憶的簡要說明，各家解釋不同，以老師所教為準。 練習紀錄只存在你使用的這個瀏覽器。</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),pick=a=>a[Math.random()*a.length|0],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// 八卦依先天卦數 1–8；b 由下而上
+const T=[
+{n:'乾',b:'111',o:'天',e:'金',p:'西北',f:'父',v:'健',r:'乾三連'},{n:'兌',b:'110',o:'澤',e:'金',p:'西',f:'少女',v:'悅',r:'兌上缺'},
+{n:'離',b:'101',o:'火',e:'火',p:'南',f:'中女',v:'麗（附著）',r:'離中虛'},{n:'震',b:'100',o:'雷',e:'木',p:'東',f:'長男',v:'動',r:'震仰盂'},
+{n:'巽',b:'011',o:'風',e:'木',p:'東南',f:'長女',v:'入',r:'巽下斷'},{n:'坎',b:'010',o:'水',e:'水',p:'北',f:'中男',v:'陷',r:'坎中滿'},
+{n:'艮',b:'001',o:'山',e:'土',p:'東北',f:'少男',v:'止',r:'艮覆碗'},{n:'坤',b:'000',o:'地',e:'土',p:'西南',f:'母',v:'順',r:'坤六斷'}];
+const tri=b=>T.find(t=>t.b===b),NUM='一二三四五六七八',POS=['初','二','三','四','五','上'];
+for(const g of GUA){g.lo=tri(g.b.slice(0,3));g.up=tri(g.b.slice(3));g.full=g.lo===g.up?g.n+'為'+g.lo.o:g.up.o+g.lo.o+g.n}
+const byB=Object.fromEntries(GUA.map(g=>[g.b,g]));
+const yaoN=(b,i)=>{const c=b[i]==='1'?'九':'六';return i===0||i===5?POS[i]+c:c+POS[i]};
+// 一般線條卦象；mv 為動爻索引
+function bars(b,mv=-1){const n=b.length,H=n*16-6;return `<svg viewBox="0 0 100 ${H}" aria-hidden="true" fill="currentColor">`+[...b].map((c,i)=>{const y=(n-1-i)*16,k=i===mv?' class="mv" fill="var(--link)"':'';return c==='1'?`<rect${k} y="${y}" width="100" height="10"/>`:`<rect${k} y="${y}" width="43" height="10"/><rect${k} x="57" y="${y}" width="43" height="10"/>`}).join('')+'</svg>'}
+// 米粒
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const grain=(x,y,a,r)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5.4" ry="2.2" transform="rotate(${a|0} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${r<.25?'#f0dfc0':r<.6?'#fff4dc':'#fffdf7'}"/>`;
+function riceGua(b){const n=b.length,g=n===3?52:38,r=rnd(97+parseInt(b,2)*31);let s='';
+[...b].forEach((c,i)=>{const y=(n-1-i)*g+17;for(let k=0;k<78;k++){const x=8+(k+r())/78*254;const q=r(),d=r(),t=r(),u=r();if(c==='0'&&x>109&&x<161)continue;s+=grain(x,y+(q-.5)*17,(d+t-1)*50,u)}});
+return `<svg viewBox="0 0 270 ${n*g-g+34}" role="img" aria-label="卦象，由下而上：${[...b].map(c=>c==='1'?'陽':'陰').join('、')}">${s}</svg>`}
+function plate(n,seed){const r=rnd(seed*7919+n+1);let s='<svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="126" r="110" fill="#6d0b13"/><circle cx="120" cy="120" r="110" fill="#e9eef0"/><circle cx="120" cy="120" r="103" fill="none" stroke="#2f5f9e" stroke-width="3"/><circle cx="120" cy="120" r="82" fill="#c9d3d8"/><circle cx="120" cy="123" r="80" fill="#dde4e7"/>';
+const m=Math.min(n,400),R=Math.min(70,14+Math.sqrt(m)*4.6);for(let i=0;i<m;i++){const a=r()*6.283,q=Math.sqrt(r())*R;const x=120+Math.cos(a)*q,y=122+Math.sin(a)*q,t=r()*180;s+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+1.6).toFixed(1)}" rx="5.4" ry="2.2" transform="rotate(${t|0} ${x.toFixed(1)} ${(y+1.6).toFixed(1)})" fill="#9aa5a8"/>`+grain(x,y,t,r())}return s+'</svg>'}
+
+// 後天八卦方位圖：由南起順時針；卦的初爻朝中心
+const LUO='離坤兌乾坎艮震巽';let north=false,mask=false,open=new Set();
+try{north=localStorage.getItem('migua-north')==='1'}catch{}
+function luo(hi='',tap=false){const pt=(r,a)=>[230+r*Math.sin(a),230-r*Math.cos(a)].map(v=>v.toFixed(1)),D=Math.PI/180;
+let s=`<svg viewBox="0 0 460 460" ${tap?'role="group"':'role="img"'} aria-label="後天八卦方位圖，${north?'北':'南'}方在上">`;
+[...LUO].forEach((n,i)=>{const t=T.find(x=>x.n===n),d=(i*45+(north?180:0))%360,a=d*D,on=n===hi,cov=tap&&mask&&!open.has(n),c=on?'#2a1213':'#fffaf0';
+s+=`<g${tap&&mask?` role="button" tabindex="0" data-n="${n}" aria-label="${t.p}方${cov?'，點一下翻開':'，'+n+'卦'}"`:''}><path d="M230 230L${pt(228,a-22.5*D).join(' ')}L${pt(228,a+22.5*D).join(' ')}Z" fill="${on?'#ffcf5c':i%2?'#a8161f':'#860f18'}" stroke="#fffaf0" stroke-width="1.5"/>`;
+const [px,py]=pt(191,a),[nx,ny]=pt(149,a);
+s+=`<text x="${px}" y="${py}" dy=".36em" text-anchor="middle" font-size="20" font-weight="700" fill="${on?'#2a1213':'#ffcf5c'}">${t.p}</text>`;
+s+=cov?`<text x="${nx}" y="${ny}" dy=".36em" text-anchor="middle" font-size="30" fill="${c}">？</text>`:`<text class="lg" x="${nx}" y="${ny}" dy=".36em" text-anchor="middle" font-size="35" fill="${c}">${n}</text><g transform="rotate(${d} 230 230)" fill="${c}">`+[...t.b].map((b,k)=>{const y=142-k*13;return b==='1'?`<rect x="207" y="${y}" width="46" height="8"/>`:`<rect x="207" y="${y}" width="19" height="8"/><rect x="234" y="${y}" width="19" height="8"/>`}).join('')+'</g>';s+='</g>'});
+return s+'<circle cx="230" cy="230" r="58" fill="#fffaf0"/><path d="M230 176a54 54 0 0 1 0 108a27 27 0 0 1 0-54a27 27 0 0 0 0-54Z" fill="#2a1213"/><circle cx="230" cy="203" r="8" fill="#2a1213"/><circle cx="230" cy="257" r="8" fill="#fffaf0"/></svg>'}
+function drawLuo(){$('luo').innerHTML=luo('',true);$('north').textContent=north?'改回南方在上':'改成北方在上';$('mask').textContent=mask?'顯示全部的卦':'遮住卦，點方位翻開';$('mask').setAttribute('aria-pressed',mask)}
+$('north').onclick=()=>{north=!north;try{localStorage.setItem('migua-north',north?'1':'0')}catch{}drawLuo()};
+$('mask').onclick=()=>{mask=!mask;open.clear();drawLuo()};
+const flip=e=>{const n=e.target.closest('[data-n]')?.dataset.n;if(!n)return;open.has(n)?open.delete(n):open.add(n);drawLuo();$('luo').querySelector(`[data-n="${n}"]`)?.focus({preventScroll:true})};
+$('luo').onclick=flip;$('luo').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(e)}};
+drawLuo();
+
+/* ---- 練習紀錄：{鍵:[答對,答錯,連對]} ---- */
+let P={ep:0,s:{}},done=0,right=0;
+const good=o=>o&&typeof o==='object'&&o.s&&typeof o.s==='object';
+function merge(o){if(!good(o))return;const ep=+o.ep||0;if(ep<P.ep)return;if(ep>P.ep){P={ep,s:{}}}
+for(const k in o.s){const v=o.s[k];if(!Array.isArray(v))continue;const c=P.s[k];if(!c||v[0]+v[1]>c[0]+c[1])P.s[k]=v.slice(0,3).map(Number)}}
+try{merge(JSON.parse(localStorage.getItem('migua-progress')))}catch{}
+function save(){try{localStorage.setItem('migua-progress',JSON.stringify(P))}catch{}}
+
+/* ---- 出題 ---- */
+const M={
+bagua:{items:T,types:[
+ {id:'see',t:'看卦象認卦',ask:'這是哪一卦？',st:t=>riceGua(t.b),a:t=>t.n},
+ {id:'num',t:'卦名→卦數',ask:'這一卦的卦數是多少？',st:t=>big(t.n),a:t=>String(T.indexOf(t)+1)},
+ {id:'rev',t:'卦數→卦名',ask:'餘數是這個數字，得到哪一卦？',st:t=>big(T.indexOf(t)+1),a:t=>t.n},
+ {id:'obj',t:'自然象',ask:'這一卦代表什麼？',st:t=>big(t.n),a:t=>t.o},
+ {id:'elm',t:'五行',ask:'這一卦的五行屬什麼？',st:t=>big(t.n),a:t=>t.e},
+ {id:'dir',t:'方位',ask:'這一卦在後天八卦的哪個方位？',st:t=>big(t.n),a:t=>t.p}],
+ on:['see','num','rev'],scopes:[['all','全部八卦'],['wrong','只練答錯的']],
+ key:t=>t.n,tip:t=>`${t.n}為${t.o}，卦數 ${T.indexOf(t)+1}，屬${t.e}，${t.p}方。口訣「${t.r}」。`},
+gua64:{items:GUA,types:[
+ {id:'see',t:'看卦象認卦',ask:'這是哪一卦？',st:g=>riceGua(g.b),a:g=>g.n},
+ {id:'img',t:'卦名→卦象',ask:'哪一個是這一卦？',st:g=>big(g.n,g.z),a:g=>g.b,svg:1},
+ {id:'two',t:'上下卦→卦名',ask:'合起來是哪一卦？',st:g=>big('上'+g.up.n+'下'+g.lo.n,'上'+g.up.o+'下'+g.lo.o),a:g=>g.n},
+ {id:'mean',t:'卦義→卦名',ask:'這說的是哪一卦？',st:g=>big(g.w,g.m,1),a:g=>g.n},
+ {id:'make',t:'自己排卦',ask:'由下往上，排出這一卦。點橫線可切換陰陽。',st:g=>big(g.full,g.z),a:g=>g.b,make:1}],
+ on:['see','two'],scopes:[...T.map(t=>[t.n,'上卦'+t.n]),['all','全部'],['wrong','只練答錯的']],
+ key:g=>g.k,tip:g=>`${g.full}，上${g.up.n}下${g.lo.n}，第 ${g.k} 卦。${g.w}：${g.m}`}};
+const big=(a,b,l)=>`<span class="kai${l?' long':''}">${a}</span>${b?`<small>${b}</small>`:''}`;
+const set={bagua:{sc:'all',on:[...M.bagua.on]},gua64:{sc:'乾',on:[...M.gua64.on]}};
+try{const o=JSON.parse(localStorage.getItem('migua-set'));for(const m in set){if(M[m].scopes.some(s=>s[0]===o?.[m]?.sc))set[m].sc=o[m].sc;const v=(o?.[m]?.on||[]).filter(i=>M[m].types.some(t=>t.id===i));if(v.length)set[m].on=v}}catch{}
+let mode='bagua',cur=null,last='';
+const K=(it,t)=>mode+'|'+t.id+'|'+M[mode].key(it);
+const missed=k=>{const v=P.s[k];return v&&v[1]>0&&v[2]<2};
+function pool(){const m=M[mode],s=set[mode],out=[];for(const it of m.items){if(mode==='gua64'&&!['all','wrong'].includes(s.sc)&&it.up.n!==s.sc)continue;
+for(const t of m.types)if(s.on.includes(t.id)&&(s.sc!=='wrong'||missed(K(it,t))))out.push([it,t])}return out}
+function opts(it,t){const m=M[mode],a=t.a(it),near=[...m.items].map(x=>[x,(x.b===it.b?-9:[...x.b].filter((c,i)=>c===it.b[i]).length)+Math.random()*3]).sort((p,q)=>q[1]-p[1]).map(p=>t.a(p[0]));
+const o=[...new Set(near)].filter(x=>x!==a).slice(0,3);o.push(a);return t.id==='num'?o.sort():o.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1])}
+function ask(){const p=pool();$('fb').innerHTML='';if(!p.length){cur=null;$('stage').innerHTML=big('沒有錯題','同一題連對兩次就會移出這裡',1);$('ask').textContent='目前沒有要加強的題目，換個範圍繼續練。';$('answers').innerHTML='';return prog()}
+let w=p.map(([it,t])=>{const k=K(it,t),v=P.s[k];return p.length>1&&String(M[mode].key(it))===last?0:!v?2:v[2]===0?6:1/v[2]});let sum=w.reduce((a,b)=>a+b,0);if(!sum){w=w.map(()=>1);sum=w.length}
+let r=Math.random()*sum,i=0;while(i<w.length-1&&(r-=w[i])>0)i++;const [it,t]=p[i];last=String(M[mode].key(it));
+cur={it,t,a:t.a(it),done:false};$('stage').innerHTML=t.st(it);$('ask').textContent=t.ask;
+if(t.make){cur.bits=[1,1,1,1,1,1];$('answers').innerHTML='<div class="build">'+[5,4,3,2,1,0].map(i=>`<button data-l="${i}" class="y" aria-label="${POS[i]}爻，陽"><span>${POS[i]}</span><i></i></button>`).join('')+'</div><button class="next" id="check">對答案</button>'}
+else{cur.o=opts(it,t);$('answers').innerHTML='<div class="opts">'+cur.o.map((x,i)=>`<button data-i="${i}"${t.svg?` aria-label="選項 ${i+1}"`:''}>${t.svg?bars(x):x}</button>`).join('')+'</div>'}prog()}
+function finish(ok){if(!cur||cur.done)return;cur.done=true;const k=K(cur.it,cur.t),v=P.s[k]||[0,0,0];P.s[k]=ok?[v[0]+1,v[1],v[2]+1]:[v[0],v[1]+1,0];done++;if(ok)right++;save();
+if(cur.t.id==='dir')$('stage').innerHTML=luo(cur.it.n);else if(cur.t.id!=='see')$('stage').innerHTML=riceGua(cur.it.b)+`<small>${cur.it.full||cur.it.n}</small>`;
+$('answers').querySelectorAll('button').forEach(b=>b.disabled=true);if($('check'))$('check').hidden=true;
+$('fb').innerHTML=`<div class="${ok?'good':'miss'}"><b>${ok?'答對了':'答錯了'}</b><p>${M[mode].tip(cur.it)}</p><button class="next" id="next">下一題</button></div>`;prog();$('next').focus({preventScroll:true})}
+function choose(i){if(!cur||cur.done||!cur.o||!(i in cur.o))return;const b=[...$('answers').querySelectorAll('[data-i]')],ok=cur.o[i]===cur.a;if(!ok)b[i].classList.add('no');b[cur.o.indexOf(cur.a)].classList.add('ok');finish(ok)}
+$('answers').onclick=e=>{const b=e.target.closest('button');if(!b||cur?.done)return;if(b.dataset.i)choose(+b.dataset.i);
+else if(b.dataset.l){const i=+b.dataset.l,y=cur.bits[i]^=1;b.classList.toggle('y',!!y);b.setAttribute('aria-label',POS[i]+'爻，'+(y?'陽':'陰'))}
+else if(b.id==='check'){$('answers').querySelectorAll('[data-l]').forEach(x=>{if(String(cur.bits[x.dataset.l])!==cur.a[x.dataset.l])x.classList.add('bad')});finish(cur.bits.join('')===cur.a)}};
+$('fb').onclick=e=>{if(e.target.id==='next')ask()};
+addEventListener('keydown',e=>{if($('quiz').hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-4]$/.test(e.key))choose(+e.key-1)});
+function prog(){const s=set[mode],all=[];for(const it of M[mode].items)if(mode==='bagua'||['all','wrong'].includes(s.sc)||it.up.n===s.sc)for(const t of M[mode].types)if(s.on.includes(t.id))all.push(K(it,t));
+const n=all.filter(k=>P.s[k]?.[2]>=2).length;$('ptext').textContent=`這個範圍已熟 ${n} / ${all.length} 題`;$('pbar').style.width=n/all.length*100+'%';$('today').textContent=done?`這次答對 ${right} / ${done}`:'連對兩次算熟'}
+function chips(){const m=M[mode],s=set[mode];$('scope').innerHTML=m.scopes.map(([i,t])=>`<button data-v="${i}" aria-pressed="${s.sc===i}">${t}</button>`).join('');$('types').innerHTML=m.types.map(t=>`<button data-v="${t.id}" aria-pressed="${s.on.includes(t.id)}">${t.t}</button>`).join('');try{localStorage.setItem('migua-set',JSON.stringify(set))}catch{}}
+$('scope').onclick=e=>{const v=e.target.dataset.v;if(!v)return;set[mode].sc=v;chips();ask()};
+$('types').onclick=e=>{const v=e.target.dataset.v,s=set[mode];if(!v)return;if(s.on.includes(v)){if(s.on.length===1)return;s.on=s.on.filter(x=>x!==v)}else s.on.push(v);chips();ask()};
+let rt;$('reset').onclick=e=>{const b=e.target;if(!rt){b.textContent='再按一次就會全部清除';rt=setTimeout(()=>{rt=0;b.textContent='清除練習紀錄'},4000);return}clearTimeout(rt);rt=0;b.textContent='清除練習紀錄';P={ep:P.ep+1,s:{}};done=right=0;save();ask()};
+$('eight').innerHTML=T.map((t,i)=>`<article><div class="top"><span class="kai">${t.n}</span>${bars(t.b)}<span class="num">${i+1}</span></div><dl><dt>口訣</dt><dd>${t.r}</dd><dt>自然</dt><dd>${t.o}</dd><dt>五行</dt><dd>${t.e}</dd><dt>方位</dt><dd>${t.p}</dd><dt>家人</dt><dd>${t.f}</dd><dt>性質</dt><dd>${t.v}</dd></dl></article>`).join('');
+
+/* ---- 起卦 ---- */
+let N=[47,30,52],shown=true;const LB=['第一次：下卦','第二次：上卦','第三次：動爻'];
+$('bowls').innerHTML=LB.map((l,i)=>`<div class="bowl"><div id="pl${i}"></div><label for="n${i}">${l}</label><input id="n${i}" type="number" inputmode="numeric" min="1" max="9999"><p id="c${i}"></p></div>`).join('');
+function cast(){const ok=N.every(n=>Number.isInteger(n)&&n>0&&n<1e4);N.forEach((n,i)=>{const v=Number.isInteger(n)&&n>0&&n<1e4;$('pl'+i).innerHTML=plate(v?n:0,i+1);const d=i<2?8:6,r=n%d;
+$('c'+i).textContent=!v?'請輸入 1 到 9999':!shown?`${n} ÷ ${d}，餘多少？`:`${n} ÷ ${d} ${r?'餘 '+r:'整除，算 '+d}，得${i<2?T[(r||d)-1].n+'卦':'第'+NUM[(r||d)-1]+'爻'}`});
+$('show').hidden=shown||!ok;if(!ok||!shown){$('result').innerHTML=`<p class="lead" style="grid-column:1/-1">${ok?'先算出下卦、上卦和動爻，想想是哪一卦，再看答案。':'三次的米粒數都填好後，這裡會排出卦來。'}</p>`;return}
+const lo=T[(N[0]%8||8)-1],up=T[(N[1]%8||8)-1],m=(N[2]%6||6)-1,b=lo.b+up.b,g=byB[b],c=byB[b.slice(0,m)+(1-b[m])+b.slice(m+1)];
+$('result').innerHTML=`<div class="pair"><div><p>本卦</p><h3>${g.full}</h3>${bars(b,m)}</div><div><p>變卦</p><h3>${c.full}</h3>${bars(c.b,m)}</div></div>
+<div><h3>動爻：${yaoN(b,m)}</h3><p class="big">${g.y[m]}</p><h3>${g.n}卦卦辭</h3><p class="big">${g.g}</p><p>${g.w}：${g.m}</p><button class="go" data-k="${g.k}">看${g.n}卦全文</button>
+<h3>變卦${c.n}卦辭</h3><p class="big">${c.g}</p><p>${c.w}：${c.m}</p><button class="go" data-k="${c.k}">看${c.n}卦全文</button></div>`}
+const fill=()=>N.forEach((n,i)=>$('n'+i).value=n||'');
+N.forEach((_,i)=>$('n'+i).oninput=e=>{N[i]=e.target.value===''?0:Number(e.target.value);if($('hide').checked)shown=false;cast()});
+$('grab').onclick=()=>{N=N.map(()=>18+(Math.random()*90|0));shown=!$('hide').checked;fill();cast()};
+$('hide').onchange=e=>{shown=!e.target.checked;cast()};$('show').onclick=()=>{shown=true;cast()};
+$('result').onclick=e=>{const k=e.target.dataset.k;if(k){sel=+k;detail();location.hash='lookup';scrollTo(0,0)}};
+
+/* ---- 查卦 ---- */
+let sel=1;
+const hd=(t,k)=>`<div class="hd8" data-${k}="${t.n}">${bars(t.b)}<b>${t.n}</b><small>${t.o}</small></div>`;
+$('grid').innerHTML='<div class="cor"><span>上<i>卦</i> →</span><span>下<i>卦</i> ↓</span></div>'+T.map(t=>hd(t,'up')).join('')+T.map(l=>hd(l,'lo')+T.map(u=>{const g=byB[l.b+u.b];return `<button data-k="${g.k}" aria-label="${g.full}">${bars(g.b)}${g.n}</button>`}).join('')).join('');
+function detail(){const g=GUA[sel-1];$('det').innerHTML=`<div class="hd">${bars(g.b)}<div><h2>${g.full}</h2><p>第 ${g.k} 卦，上${g.up.n}下${g.lo.n}${g.z?'，'+g.n+'讀作 '+g.z:''}</p></div></div><p><b>${g.w}</b>：${g.m}</p><dl><dt>卦辭</dt><dd>${g.g}</dd><dt>大象</dt><dd>${g.x}</dd></dl><p>爻辭（由上爻到初爻）</p><ul class="yao">${(g.u?`<li><b>${g.u.slice(0,2)}</b><span>${g.u.slice(3)}</span></li>`:'')+[5,4,3,2,1,0].map(i=>`<li><b>${yaoN(g.b,i)}</b><span>${g.y[i]}</span></li>`).join('')}</ul>`;
+$('grid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===sel));$('grid').querySelectorAll('.hd8').forEach(h=>h.classList.toggle('on',h.dataset.up===g.up.n||h.dataset.lo===g.lo.n))}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.k;detail();if(innerWidth<=860)$('det').scrollIntoView({block:'start'})};
+const norm=s=>s.replace(/無/g,'无').replace(/[，。；、：\s]/g,'');
+function search(){const q=norm($('q').value);const h=q?GUA.filter(g=>norm([g.full,g.n,g.g,g.x,g.w,g.m,...g.y].join('|')).includes(q)):GUA;const s=new Set(h.map(g=>g.k));$('grid').querySelectorAll('button').forEach(b=>b.classList.toggle('dim',!s.has(+b.dataset.k)));$('hits').textContent=q?(h.length?`找到 ${h.length} 卦`:'找不到符合的卦'):'';if(q&&h.length&&!s.has(sel)){sel=h.find(g=>g.n===q)?.k||h[0].k;detail()}}
+$('q').oninput=search;
+
+/* ---- 切換頁面 ---- */
+function route(){let v=location.hash.slice(1);if(!['bagua','gua64','rice','lookup'].includes(v))v='bagua';const qz=v in M;$('quiz').hidden=!qz;$('table8').hidden=$('compass').hidden=v!=='bagua';$('rice').hidden=v!=='rice';$('lookup').hidden=v!=='lookup';
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(qz){mode=v;chips();ask()}}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+function start(d){if(Array.isArray(d?.N))N=d.N;if(d?.sel)sel=d.sel;if(d?.q)$('q').value=d.q;if(d?.hide){$('hide').checked=true;shown=!!d.shown}done=d?.done|0;right=d?.right|0;fill();cast();detail();search();route()}
+start({});
+}
+</script></body></html>
